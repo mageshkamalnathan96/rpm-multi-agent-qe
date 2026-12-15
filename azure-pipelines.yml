@@ -1,0 +1,19 @@
+# Azure DevOps: checks, then Playwright with results in the Tests tab.
+trigger: { branches: { include: [main] } }
+pool: { vmImage: ubuntu-latest }
+variables: { LLM_PROVIDER: mock, CI: "true" }
+steps:
+  - task: NodeTool@0
+    inputs: { versionSpec: "20.x" }
+  - script: npm ci && npx playwright install --with-deps
+    displayName: Install
+  - script: npm run typecheck && npm run test:unit && npm run mcp:doctor
+    displayName: Type check, unit tests, MCP health
+  - script: npx playwright test
+    displayName: Playwright
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs: { testResultsFormat: JUnit, testResultsFiles: reports/junit.xml, testRunTitle: Playwright }
+  - task: PublishPipelineArtifact@1
+    condition: succeededOrFailed()
+    inputs: { targetPath: reports, artifact: reports-$(System.JobAttempt) }

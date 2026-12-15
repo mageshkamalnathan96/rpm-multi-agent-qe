@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "rpm-qe": { "command": "npx", "args": ["tsx", "src/mcp/server.ts"], "env": { "LOG_LEVEL": "warn" } },
+    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest", "--headless", "--isolated"] }
+  }
+}

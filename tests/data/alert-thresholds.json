@@ -1,0 +1,18 @@
+[
+  { "id": "TH-01", "title": "SpO2 92% is normal (lower edge)", "type": "spo2", "value": 92, "severity": "NONE" },
+  { "id": "TH-02", "title": "SpO2 91% is HIGH", "type": "spo2", "value": 91, "severity": "HIGH" },
+  { "id": "TH-03", "title": "SpO2 88% is HIGH (critical edge)", "type": "spo2", "value": 88, "severity": "HIGH" },
+  { "id": "TH-04", "title": "SpO2 87% is CRITICAL", "type": "spo2", "value": 87, "severity": "CRITICAL" },
+  { "id": "TH-05", "title": "heart rate 120 is normal (upper edge)", "type": "heart_rate", "value": 120, "severity": "NONE" },
+  { "id": "TH-06", "title": "heart rate 121 is HIGH", "type": "heart_rate", "value": 121, "severity": "HIGH" },
+  { "id": "TH-07", "title": "heart rate 45 is normal (lower edge)", "type": "heart_rate", "value": 45, "severity": "NONE" },
+  { "id": "TH-08", "title": "heart rate 44 is HIGH", "type": "heart_rate", "value": 44, "severity": "HIGH" },
+  { "id": "TH-09", "title": "BP 159/99 is normal", "type": "blood_pressure", "value": { "systolic": 159, "diastolic": 99 }, "severity": "NONE" },
+  { "id": "TH-10", "title": "BP 160/90 is HIGH", "type": "blood_pressure", "value": { "systolic": 160, "diastolic": 90 }, "severity": "HIGH" },
+  { "id": "TH-11", "title": "BP 180/100 is CRITICAL (systolic)", "type": "blood_pressure", "value": { "systolic": 180, "diastolic": 100 }, "severity": "CRITICAL" },
+  { "id": "TH-12", "title": "BP 150/120 is CRITICAL (diastolic)", "type": "blood_pressure", "value": { "systolic": 150, "diastolic": 120 }, "severity": "CRITICAL" },
+  { "id": "TH-13", "title": "glucose 4.0 is normal (low edge)", "type": "glucose", "value": 4.0, "severity": "NONE" },
+  { "id": "TH-14", "title": "glucose 3.9 is HIGH", "type": "glucose", "value": 3.9, "severity": "HIGH" },
+  { "id": "TH-15", "title": "glucose 2.9 is CRITICAL", "type": "glucose", "value": 2.9, "severity": "CRITICAL" },
+  { "id": "TH-16", "title": "glucose 14.0 is HIGH", "type": "glucose", "value": 14.0, "severity": "HIGH" }
+]

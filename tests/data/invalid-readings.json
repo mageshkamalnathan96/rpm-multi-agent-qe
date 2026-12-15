@@ -1,0 +1,12 @@
+[
+  { "title": "unknown vital type", "reading": { "type": "temperature", "value": 37 }, "field": "type" },
+  { "title": "heart rate above plausible range", "reading": { "type": "heart_rate", "value": 300 }, "field": "value" },
+  { "title": "SpO2 above 100%", "reading": { "type": "spo2", "value": 101 }, "field": "value" },
+  { "title": "SpO2 with decimals", "reading": { "type": "spo2", "value": 95.5 }, "field": "value" },
+  { "title": "SpO2 sent as text", "reading": { "type": "spo2", "value": "95" }, "field": "value" },
+  { "title": "systolic lower than diastolic", "reading": { "type": "blood_pressure", "value": { "systolic": 80, "diastolic": 90 } }, "field": "value" },
+  { "title": "blood pressure missing diastolic", "reading": { "type": "blood_pressure", "value": { "systolic": 120 } }, "field": "value" },
+  { "title": "glucose of zero", "reading": { "type": "glucose", "value": 0 }, "field": "value" },
+  { "title": "reading from the future", "reading": { "type": "heart_rate", "value": 70, "takenAt": "2099-01-01T00:00:00Z" }, "field": "takenAt" },
+  { "title": "reading older than 7 days", "reading": { "type": "heart_rate", "value": 70, "takenAt": "2020-01-01T00:00:00Z" }, "field": "takenAt" }
+]

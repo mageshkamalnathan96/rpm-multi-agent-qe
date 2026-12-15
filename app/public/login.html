@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · VitalWatch (demo)</title><link rel="stylesheet" href="/style.css"></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="bar"><strong>VitalWatch</strong><span class="demo">Fictional demo app · synthetic data only</span></div></header>
+<main id="main"><h1>Sign in</h1>
+<div class="card" style="max-width:420px">
+  <div id="err" class="error hidden" role="alert"></div>
+  <form id="f" novalidate>
+    <p><label for="email">Email</label><input id="email" type="email" autocomplete="username"></p>
+    <p><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></p>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="demo" style="color:var(--muted)">Demo users: nurse@demo.test / Demo#Nurse1 · clinician@demo.test / Demo#Clinician1</p>
+</div></main>
+<script src="/common.js"></script>
+<script>
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const r = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ email: email.value, password: password.value }) });
+  if (!r.ok) { err.textContent = r.body.error; err.classList.remove("hidden"); return; }
+  Session.set(r.body); location.href = "/index.html";
+});
+</script></body></html>

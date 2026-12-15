@@ -1,0 +1,58 @@
+name: QE pipeline
+
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      bugs: { description: "Demo defects for the agents to find (e.g. spo2,resolve)", required: false, default: "" }
+
+env:
+  LLM_PROVIDER: mock   # set to anthropic and add an ANTHROPIC_API_KEY secret for live agents
+  CI: "true"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npx playwright install --with-deps chromium
+      - run: npm run mcp:doctor
+
+  playwright:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - name: Playwright (API, generated, UI on Chromium, Firefox, WebKit)
+        run: npx playwright test
+        env: { BUGS: "${{ github.event.inputs.bugs }}" }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: playwright-report, path: reports/, retention-days: 14 }
+
+  agents:
+    needs: checks
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Multi-agent run (drafts defects; nothing is filed without a person)
+        run: npx tsx src/agents/orchestrator.ts --skip-design --bugs=${{ github.event.inputs.bugs }}
+      - run: cat reports/orchestration.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: agent-run, path: "reports/\ndefects/" }

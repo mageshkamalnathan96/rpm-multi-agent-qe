@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patients · VitalWatch (demo)</title><link rel="stylesheet" href="/style.css"></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="bar"><a href="/index.html"><strong>VitalWatch</strong></a><div><span id="who"></span> <button class="linkbtn" id="signOut" type="button">Sign out</button></div></div></header>
+<main id="main"><h1>Monitored patients</h1>
+<div class="toolbar"><div><label for="risk">Risk</label>
+  <select id="risk"><option value="">All patients</option><option value="CRITICAL">Critical</option><option value="HIGH">High</option><option value="NONE">Stable</option></select></div></div>
+<div id="err" class="error hidden" role="alert"></div>
+<p id="count" aria-live="polite"></p>
+<table><caption class="hidden">Monitored patients</caption>
+<thead><tr><th scope="col">Patient</th><th scope="col">Program</th><th scope="col">Open alerts</th><th scope="col">Risk</th></tr></thead>
+<tbody id="rows"></tbody></table></main>
+<script src="/common.js"></script>
+<script>
+requireSession();
+async function load() {
+  const r = await api(`/api/patients?risk=${encodeURIComponent(risk.value)}`);
+  err.classList.toggle("hidden", r.ok);
+  if (!r.ok) { err.textContent = `Could not load patients: ${r.body.error || r.status}. Try again.`; return; }
+  count.textContent = `${r.body.count} patient${r.body.count === 1 ? "" : "s"}`;
+  rows.innerHTML = r.body.items.map((p) => `<tr data-testid="patient-row">
+    <td><a href="/patient.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a> <span style="color:var(--muted)">${esc(p.id)}</span></td>
+    <td>${esc(p.program)}</td><td>${p.openAlerts}</td><td>${badge(p.risk, "risk")}</td></tr>`).join("");
+}
+risk.addEventListener("change", load); load();
+</script></body></html>

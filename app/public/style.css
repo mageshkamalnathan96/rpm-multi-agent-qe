@@ -1,0 +1,17 @@
+:root{--ink:#17222d;--muted:#4f5d6b;--line:#d5dde5;--bg:#f4f7f9;--brand:#0d5c63;--crit:#9b1c1c;--high:#8a4b00}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:9}
+header{background:var(--brand);color:#fff}header .bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a,header button{color:#fff}.linkbtn{background:none;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:24px 20px 48px}h1{font-size:24px;margin:0 0 16px}h2{font-size:18px;margin:0 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #87939f;border-radius:6px;min-width:220px}
+:focus-visible{outline:3px solid #f2b84b;outline-offset:1px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}.btn.secondary{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}th{background:#eaf0f3}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700}
+.CRITICAL{background:#fde2e2;color:var(--crit)}.HIGH{background:#fff0d6;color:var(--high)}.NONE{background:#e1f3e7;color:#1d5c34}
+.OPEN{background:#fde2e2;color:var(--crit)}.ACKNOWLEDGED{background:#fff0d6;color:var(--high)}.RESOLVED{background:#e1f3e7;color:#1d5c34}
+.toolbar{display:flex;gap:12px;align-items:end;margin-bottom:14px}.error{border:2px solid var(--crit);background:#fff5f5;padding:10px 14px;border-radius:8px;margin-bottom:12px}
+.notice{border-left:4px solid var(--brand);background:#e6f2f3;padding:8px 12px;margin-bottom:12px}.hidden{display:none!important}.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.demo{font-size:12px;opacity:.85}

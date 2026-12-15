@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patient · VitalWatch (demo)</title><link rel="stylesheet" href="/style.css"></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="bar"><a href="/index.html"><strong>VitalWatch</strong></a><div><span id="who"></span> <button class="linkbtn" id="signOut" type="button">Sign out</button></div></div></header>
+<main id="main"><p><a href="/index.html">← All patients</a></p>
+<div id="notice" class="notice hidden" role="status"></div>
+<h1 id="title">Patient</h1>
+<section class="card" aria-labelledby="ah"><h2 id="ah">Alerts</h2><div id="alertErr" class="error hidden" role="alert"></div><div id="alerts"></div></section>
+<section class="card" aria-labelledby="rh"><h2 id="rh">Recent readings</h2>
+<table><thead><tr><th scope="col">Vital</th><th scope="col">Value</th><th scope="col">Taken</th></tr></thead><tbody id="readings"></tbody></table></section>
+</main>
+<script src="/common.js"></script>
+<script>
+const s = requireSession();
+const id = new URLSearchParams(location.search).get("id");
+async function load() {
+  const r = await api(`/api/patients/${encodeURIComponent(id)}`);
+  if (!r.ok) { title.textContent = r.body.error || "Patient not found."; return; }
+  const p = r.body;
+  title.innerHTML = `${esc(p.name)} ${badge(p.risk, "risk")}`;
+  alerts.innerHTML = p.alerts.length ? p.alerts.map((a) => `<article class="card" data-testid="alert" aria-label="${TYPE[a.type]} alert">
+    <div>${badge(a.severity, "severity")} ${badge(a.status, "alert-status")} <strong>${TYPE[a.type]}</strong>: ${esc(a.reason)}
+      ${a.count > 1 ? `<span data-testid="repeat">(${a.count} readings)</span>` : ""}</div>
+    <div class="row" style="margin-top:8px">
+      ${a.status === "OPEN" ? `<button class="btn secondary" type="button" data-ack="${a.id}">Acknowledge</button>` : ""}
+      ${a.status !== "RESOLVED" && s.role === "clinician" ? `<div><label for="note-${a.id}">Resolution note</label><input id="note-${a.id}"></div>
+        <button class="btn" type="button" data-resolve="${a.id}">Resolve</button>` : ""}
+    </div></article>`).join("") : "<p>No alerts.</p>";
+  readings.innerHTML = p.readings.map((x) => `<tr><td>${TYPE[x.type]}</td><td>${esc(fmtValue(x))}</td><td>${new Date(x.takenAt).toLocaleString("en-CA")}</td></tr>`).join("");
+}
+document.addEventListener("click", async (e) => {
+  const ack = e.target.dataset?.ack, res = e.target.dataset?.resolve;
+  if (!ack && !res) return;
+  const r = ack ? await api(`/api/alerts/${ack}/acknowledge`, { method: "POST" })
+                : await api(`/api/alerts/${res}/resolve`, { method: "POST", body: JSON.stringify({ note: document.getElementById(`note-${res}`).value }) });
+  alertErr.classList.toggle("hidden", r.ok); alertErr.textContent = r.ok ? "" : r.body.error;
+  if (r.ok) { notice.textContent = `Alert ${ack ? "acknowledged" : "resolved"}.`; notice.classList.remove("hidden"); load(); }
+});
+load();
+</script></body></html>

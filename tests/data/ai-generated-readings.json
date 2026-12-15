@@ -1,0 +1,110 @@
+{
+  "savedAt": "2026-12-15T16:14:06.957Z",
+  "cases": [
+    {
+      "id": "AI-01",
+      "title": "SpO2 92 sits exactly on the normal edge",
+      "reading": {
+        "type": "spo2",
+        "value": 92
+      },
+      "expectedSeverity": "NONE"
+    },
+    {
+      "id": "AI-02",
+      "title": "SpO2 91 is just below normal",
+      "reading": {
+        "type": "spo2",
+        "value": 91
+      },
+      "expectedSeverity": "HIGH"
+    },
+    {
+      "id": "AI-03",
+      "title": "SpO2 87 is just below the critical edge",
+      "reading": {
+        "type": "spo2",
+        "value": 87
+      },
+      "expectedSeverity": "CRITICAL"
+    },
+    {
+      "id": "AI-04",
+      "title": "heart rate 121 just above the upper limit",
+      "reading": {
+        "type": "heart_rate",
+        "value": 121
+      },
+      "expectedSeverity": "HIGH"
+    },
+    {
+      "id": "AI-05",
+      "title": "heart rate 44 just below the lower limit",
+      "reading": {
+        "type": "heart_rate",
+        "value": 44
+      },
+      "expectedSeverity": "HIGH"
+    },
+    {
+      "id": "AI-06",
+      "title": "BP 179/119 just under crisis level",
+      "reading": {
+        "type": "blood_pressure",
+        "value": {
+          "systolic": 179,
+          "diastolic": 119
+        }
+      },
+      "expectedSeverity": "HIGH"
+    },
+    {
+      "id": "AI-07",
+      "title": "BP 120/120 diastolic at crisis level",
+      "reading": {
+        "type": "blood_pressure",
+        "value": {
+          "systolic": 121,
+          "diastolic": 120
+        }
+      },
+      "expectedSeverity": "CRITICAL"
+    },
+    {
+      "id": "AI-08",
+      "title": "glucose 13.9 at the high edge",
+      "reading": {
+        "type": "glucose",
+        "value": 13.9
+      },
+      "expectedSeverity": "NONE"
+    },
+    {
+      "id": "AI-09",
+      "title": "glucose 3.0 at the critical edge",
+      "reading": {
+        "type": "glucose",
+        "value": 3
+      },
+      "expectedSeverity": "HIGH"
+    },
+    {
+      "id": "AI-10",
+      "title": "SpO2 of 100.5 is not a valid reading",
+      "reading": {
+        "type": "spo2",
+        "value": 100.5
+      },
+      "expectedField": "value"
+    },
+    {
+      "id": "AI-11",
+      "title": "temperature is not a supported vital",
+      "reading": {
+        "type": "temperature",
+        "value": 37.2
+      },
+      "expectedField": "type"
+    }
+  ]
+}

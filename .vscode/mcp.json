@@ -1,0 +1,16 @@
+{
+  "servers": {
+    "rpm-qe": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["tsx", "${workspaceFolder}/src/mcp/server.ts"],
+      "cwd": "${workspaceFolder}",
+      "env": { "LOG_LEVEL": "warn" }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--headless", "--isolated"]
+    }
+  }
+}

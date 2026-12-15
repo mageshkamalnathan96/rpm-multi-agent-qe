@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+reports/
+logs/
+defects/
+.playwright-mcp/
+tests/generated/pending/
+.env

@@ -1,0 +1,43 @@
+{
+  "name": "rpm-multi-agent-qe",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Multi-agent AI quality engineering for a remote patient monitoring app: Playwright UI/API tests, an MCP server, and orchestrated AI agents with human approval.",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^4.22.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.87",
+    "@playwright/test": "^1.66.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "app": "cross-env TEST_MODE=1 PORT=3310 node app/server.js",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui-chromium --project=ui-firefox --project=ui-webkit",
+    "test:generated": "playwright test --project=generated",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:unit": "node --import tsx --test test/unit.test.ts",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report reports/html",
+    "agents": "tsx src/agents/orchestrator.ts",
+    "agents:demo": "tsx src/agents/orchestrator.ts --skip-design --bugs=spo2,resolve",
+    "approve": "tsx src/approve.ts",
+    "mcp:server": "tsx src/mcp/server.ts",
+    "mcp:doctor": "tsx src/mcp/doctor.ts",
+    "mcp:inspect": "npx @modelcontextprotocol/inspector npx tsx src/mcp/server.ts"
+  }
+}
